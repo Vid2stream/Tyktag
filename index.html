@@ -29,13 +29,14 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        darkBg: '#0d0d10',
-                        darkCard: '#17171c',
-                        darkSurface: '#222229',
-                        fantaRed: '#ff1e56',
-                        fantaRedDark: '#d9043d',
-                        titleFanta: '#ff4775',
-                        dotFanta: '#ff1e56',
+                        lightBg: '#f8f9fc',
+                        lightCard: '#ffffff',
+                        lightSurface: '#f1f3f8',
+                        fantaRed: '#ff2e63',
+                        fantaRedDark: '#e0154b',
+                        fantaCoral: '#ff6b4a',
+                        titleFanta: '#ff2e63',
+                        dotFanta: '#ff2e63',
                     }
                 }
             }
@@ -44,8 +45,8 @@
 
     <style>
         body {
-            background-color: #0d0d10;
-            color: #f3f4f6;
+            background-color: #f8f9fc;
+            color: #1e293b;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -54,10 +55,10 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0d0d10;
+            background: #f1f3f8;
         }
         ::-webkit-scrollbar-thumb {
-            background: #2e2e38;
+            background: #cbd5e1;
             border-radius: 9999px;
         }
 
@@ -65,18 +66,21 @@
         .video-card {
             transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease;
         }
+        .video-card:hover {
+            box-shadow: 0 10px 24px -6px rgba(255, 46, 99, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+        }
         .video-card:active {
             transform: scale(0.98);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center selection:bg-fantaRed/30 selection:text-white">
+<body class="min-h-screen flex flex-col items-center selection:bg-fantaRed/20 selection:text-fantaRed">
 
-    <!-- Top Dark Header Bar -->
-    <header class="w-full bg-[#131318] border-b border-white/5 py-3.5 px-4 shadow-[0_2px_10px_rgba(0,0,0,0.4)] sticky top-0 z-30 flex justify-center items-center">
-        <a href="#" onclick="resetFilters(event)" class="flex items-center gap-1.5 text-xl sm:text-2xl font-extrabold tracking-wider text-fantaRed uppercase select-none">
+    <!-- Top Bright Header Bar -->
+    <header class="w-full bg-white/95 backdrop-blur-md border-b border-rose-100 py-3.5 px-4 shadow-[0_2px_12px_rgba(255,46,99,0.06)] sticky top-0 z-30 flex justify-center items-center">
+        <a href="#" onclick="resetFilters(event)" class="flex items-center gap-1.5 text-xl sm:text-2xl font-extrabold tracking-wider uppercase select-none">
             <span class="text-xl sm:text-2xl">🔥</span>
-            <span class="bg-gradient-to-r from-[#ff1e56] via-[#ff0044] to-[#ff4d79] bg-clip-text text-transparent">REAL ASUPAN</span>
+            <span class="bg-gradient-to-r from-[#ff2e63] via-[#ff477e] to-[#ff6b4a] bg-clip-text text-transparent">REAL ASUPAN</span>
             <span class="text-xl sm:text-2xl">🔥</span>
         </a>
     </header>
@@ -85,28 +89,28 @@
     <main class="w-full max-w-2xl px-4 pt-5 pb-12 flex-1">
         
         <!-- Section Title -->
-        <h1 class="text-[22px] sm:text-2xl font-bold text-[#ff3b6b] tracking-tight mb-4">
+        <h1 class="text-[22px] sm:text-2xl font-extrabold bg-gradient-to-r from-[#ff2e63] to-[#ff6b4a] bg-clip-text text-transparent tracking-tight mb-4">
             Video Collection
         </h1>
 
         <!-- Pill-Shaped Filter Tabs -->
-        <div class="w-full bg-[#1b1b22] border border-white/5 p-1.5 rounded-full flex items-center justify-between mb-4 shadow-inner">
+        <div class="w-full bg-white border border-rose-100 p-1.5 rounded-full flex items-center justify-between mb-4 shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
             <button 
                 id="tab-new" 
                 onclick="setCategory('new')" 
-                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 bg-fantaRed text-white shadow-[0_0_12px_rgba(255,30,86,0.4)]">
+                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-fantaRed to-fantaCoral text-white shadow-[0_4px_12px_rgba(255,46,99,0.3)]">
                 New
             </button>
             <button 
                 id="tab-trending" 
                 onclick="setCategory('trending')" 
-                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-gray-300 hover:text-fantaRed">
+                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-fantaRed">
                 Trending
             </button>
             <button 
                 id="tab-oldest" 
                 onclick="setCategory('oldest')" 
-                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-gray-300 hover:text-fantaRed">
+                class="filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-fantaRed">
                 Oldest
             </button>
         </div>
@@ -118,12 +122,12 @@
                 id="searchInput" 
                 oninput="handleSearch()" 
                 placeholder="Search videos..." 
-                class="w-full bg-[#17171c] text-sm sm:text-base text-white placeholder-gray-500 pl-4 pr-10 py-3 rounded-xl border border-white/10 focus:outline-none focus:border-fantaRed focus:ring-2 focus:ring-fantaRed/25 shadow-[0_2px_6px_rgba(0,0,0,0.2)] transition-all"
+                class="w-full bg-white text-sm sm:text-base text-slate-800 placeholder-slate-400 pl-4 pr-10 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-fantaRed focus:ring-2 focus:ring-fantaRed/20 shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all"
             >
             <button 
                 id="clearSearchBtn" 
                 onclick="clearSearch()" 
-                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white p-1"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-fantaRed p-1"
                 aria-label="Clear search">
                 <i class="fa-solid fa-xmark text-sm"></i>
             </button>
@@ -141,12 +145,12 @@
 
         <!-- Empty State (Shown when search yields no results) -->
         <div id="emptyState" class="hidden flex-col items-center justify-center py-14 text-center">
-            <div class="w-14 h-14 rounded-full bg-[#1b1b22] border border-white/10 flex items-center justify-center text-fantaRed text-2xl mb-3">
+            <div class="w-14 h-14 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-fantaRed text-2xl mb-3">
                 <i class="fa-solid fa-video-slash"></i>
             </div>
-            <p class="text-base font-semibold text-gray-200">Video tidak ditemukan</p>
-            <p class="text-xs text-gray-400 mt-1">Coba gunakan kata kunci pencarian yang lain.</p>
-            <button onclick="resetFilters()" class="mt-4 px-5 py-2 bg-fantaRed text-white text-xs font-semibold rounded-full shadow-sm hover:bg-fantaRedDark transition">
+            <p class="text-base font-semibold text-slate-800">Video tidak ditemukan</p>
+            <p class="text-xs text-slate-500 mt-1">Coba gunakan kata kunci pencarian yang lain.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2 bg-gradient-to-r from-fantaRed to-fantaCoral text-white text-xs font-semibold rounded-full shadow-sm hover:opacity-95 transition">
                 Tampilkan Semua Video
             </button>
         </div>
@@ -154,27 +158,27 @@
     </main>
 
     <!-- Footer -->
-    <footer class="w-full py-5 text-center text-xs text-gray-500 border-t border-white/5">
+    <footer class="w-full py-5 text-center text-xs text-slate-500 border-t border-slate-200/80 bg-white">
         <p>&copy; 2026 REAL ASUPAN. All rights reserved.</p>
     </footer>
 
     <!-- Video Player Modal Popup -->
-    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5 transition-opacity">
-        <div class="bg-[#17171c] w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-white/10 animate-[fadeIn_0.2s_ease-out]">
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-5 transition-opacity">
+        <div class="bg-white w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-rose-100 animate-[fadeIn_0.2s_ease-out]">
             
             <!-- Modal Header -->
-            <div class="flex items-center justify-between px-4 py-3 bg-[#121216] border-b border-white/10">
+            <div class="flex items-center justify-between px-4 py-3 bg-rose-50/70 border-b border-rose-100">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-fantaRed animate-pulse"></span>
                     <span class="text-xs font-bold uppercase tracking-wider text-fantaRed">Now Playing</span>
                 </div>
-                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-[#24242c] hover:bg-fantaRed text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-white hover:bg-fantaRed text-slate-600 hover:text-white border border-slate-200 flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
 
             <!-- Video Player Frame / Container -->
-            <div class="relative w-full aspect-video bg-black flex items-center justify-center">
+            <div class="relative w-full aspect-video bg-slate-950 flex items-center justify-center">
                 <!-- HTML5 Video Player (used for direct .mp4 links) -->
                 <video id="modalVideoElement" class="w-full h-full object-contain hidden" controls playsinline></video>
                 
@@ -183,20 +187,17 @@
             </div>
 
             <!-- Modal Video Info & Action -->
-            <div class="p-4 bg-[#17171c]">
-                <h2 id="modalVideoTitle" class="text-base sm:text-lg font-bold text-[#ff4775] leading-snug mb-2">
-                    Judul Video
-                </h2>
-                <div class="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-white/10">
-                    <span class="font-medium text-gray-300">REAL ASUPAN Official</span>
-                    <span id="modalVideoBadge" class="px-2.5 py-0.5 rounded-full bg-fantaRed/15 text-fantaRed font-semibold capitalize">
+            <div class="p-4 bg-white">
+                <div class="flex items-center justify-between text-xs text-slate-500 pb-3 border-b border-slate-100">
+                    <span class="font-semibold text-slate-700">REAL ASUPAN Official</span>
+                    <span id="modalVideoBadge" class="px-2.5 py-0.5 rounded-full bg-rose-50 text-fantaRed font-semibold capitalize">
                         New
                     </span>
                 </div>
 
                 <!-- Optional Direct Smartlink / Download CTA Button inside Modal -->
                 <div class="mt-4">
-                    <a id="modalDirectLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleSmartlinkClick(event)" class="w-full py-2.5 px-4 bg-fantaRed hover:bg-fantaRedDark text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(255,30,86,0.35)] transition-colors">
+                    <a id="modalDirectLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleSmartlinkClick(event)" class="w-full py-2.5 px-4 bg-gradient-to-r from-fantaRed to-fantaCoral hover:opacity-95 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(255,46,99,0.3)] transition-all">
                         <i class="fa-solid fa-play"></i>
                         <span>Watch Full HD / Download</span>
                     </a>
@@ -206,44 +207,44 @@
     </div>
 
     <!-- Full-Screen Floating Ad Overlay (Iklan Mengambang Layar Penuh) -->
-    <div id="fullScreenAdOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 transition-all duration-300">
-        <div class="relative w-full max-w-md bg-[#17171c] border border-fantaRed/40 rounded-3xl p-6 text-center shadow-2xl flex flex-col items-center">
+    <div id="fullScreenAdOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4 transition-all duration-300">
+        <div class="relative w-full max-w-md bg-white border border-rose-200 rounded-3xl p-6 text-center shadow-2xl flex flex-col items-center">
             
             <!-- Tombol Close Iklan (Diubah menjadi Link Smartlink) -->
-            <a id="floatingCloseBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="handleAdClick()" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-white/10 hover:bg-fantaRed text-white flex items-center justify-center transition-colors" aria-label="Close Ad">
+            <a id="floatingCloseBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="handleAdClick()" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-fantaRed text-slate-600 hover:text-white flex items-center justify-center transition-colors" aria-label="Close Ad">
                 <i class="fa-solid fa-xmark text-base"></i>
             </a>
 
             <!-- Ikon / Badge Iklan -->
-            <div class="w-16 h-16 rounded-full bg-fantaRed/20 text-fantaRed flex items-center justify-center text-3xl mb-4 animate-bounce">
+            <div class="w-16 h-16 rounded-full bg-rose-50 text-fantaRed flex items-center justify-center text-3xl mb-4 animate-bounce">
                 <i class="fa-solid fa-bolt"></i>
             </div>
 
-            <span class="px-3 py-1 bg-fantaRed/20 text-fantaRed text-xs font-bold rounded-full mb-2 uppercase tracking-widest">Sponsored Offer</span>
+            <span class="px-3 py-1 bg-rose-50 text-fantaRed text-xs font-bold rounded-full mb-2 uppercase tracking-widest">Sponsored Offer</span>
             
-            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
                 Konten HD Terbuka!
             </h3>
             
-            <p class="text-xs sm:text-sm text-gray-300 mb-6 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
                 Tekan tombol di bawah untuk melanjutkan menonton video tanpa batas kecepatan dan kualitas maksimal.
             </p>
 
             <!-- Tombol Utama Penghubung Smartlink -->
-            <a id="floatingAdLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleAdClick()" class="w-full py-3.5 px-6 bg-gradient-to-r from-fantaRed to-fantaRedDark hover:opacity-95 text-white font-extrabold text-base rounded-2xl shadow-[0_4px_18px_rgba(255,30,86,0.4)] flex items-center justify-center gap-2 transition-transform transform active:scale-95">
+            <a id="floatingAdLink" href="#" target="_blank" rel="noopener noreferrer" onclick="handleAdClick()" class="w-full py-3.5 px-6 bg-gradient-to-r from-fantaRed to-fantaCoral hover:opacity-95 text-white font-extrabold text-base rounded-2xl shadow-[0_4px_18px_rgba(255,46,99,0.35)] flex items-center justify-center gap-2 transition-transform transform active:scale-95">
                 <i class="fa-solid fa-play"></i>
                 <span>LANJUTKAN NONTON / DOWNLOAD</span>
             </a>
 
-            <p class="text-[11px] text-gray-400 mt-4">
+            <p class="text-[11px] text-slate-400 mt-4">
                 Iklan ini mendukung situs agar tetap gratis.
             </p>
         </div>
     </div>
 
     <!-- Custom Toast Notification (Replacement for alert) -->
-    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#1f1f26] border border-white/10 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg items-center gap-2">
-        <i class="fa-solid fa-circle-info text-fantaRed"></i>
+    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 border border-slate-700 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg items-center gap-2">
+        <i class="fa-solid fa-circle-info text-fantaCoral"></i>
         <span id="toastMessage">Memuat video...</span>
     </div>
 
@@ -272,112 +273,102 @@
         const videosData = [
             {
                 id: 1,
-                title: "🔥 VIRAL! Momen Paling Bikin Salfok Pas Nongkrong di Kafe Hits",
                 category: "new",
                 dateOrder: 10,
                 views: 18400,
-                thumbnail: "https://i.ibb.co.com/Y4nBxb14/1796404792676.jpg",
+                thumbnail: "https://i.ibb.co/ynXtyKKD/1797727910243.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/IfQKVQ4hQxP5e",
+                videoUrl: "https://vidara.to/e/Wm4h5GwOWvb3R",
                 isBordered: false
             },
             {
                 id: 2,
-                title: "✨ Bikin Gagal Fokus! Keseruan Gemas di Balik Layar Studio",
                 category: "new",
                 dateOrder: 9,
                 views: 25100,
-                thumbnail: "https://i.ibb.co.com/wrpr9grT/1796401214014.jpg",
+                thumbnail: "https://i.ibb.co/WWNTqX29/1797727906420.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/WLN7L8mBzP4WV",
+                videoUrl: "https://vidara.to/e/UzLBGSkKvbCHs",
                 isBordered: false
             },
             {
                 id: 3,
-                title: "😍 HOT! Gaya Santai di Rumah yang Bikin Mata Nggak Bisa Kedip",
                 category: "trending",
                 dateOrder: 8,
                 views: 48900,
-                thumbnail: "https://i.ibb.co.com/4HKx0R2/1796368016938.jpg",
+                thumbnail: "https://i.ibb.co/PZfGfLby/1797727898295.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/K64Y3YLCoKPVX",
+                videoUrl: "https://vidara.to/e/A80pZQ2QbrNeU",
                 isBordered: true
             },
             {
                 id: 4,
-                title: "🌟 OOTD Kece Abis! Pesona Manis Pas Hangout Akhir Pekan",
                 category: "trending",
                 dateOrder: 7,
                 views: 36700,
-                thumbnail: "https://i.ibb.co.com/XZqRHW2J/1796368002040.jpg",
+                thumbnail: "https://i.ibb.co/849CppsX/1797727880563.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/sPS16TpTszS1u",
+                videoUrl: "https://vidara.to/e/0gi9jccx8DZa5",
                 isBordered: false
             },
             {
                 id: 5,
-                title: "🔥 NEW! Spontanitas Asik yang Paling Ditunggu-tunggu Netizen",
                 category: "new",
                 dateOrder: 6,
                 views: 21300,
-                thumbnail: "https://i.ibb.co.com/RG4PPGGQ/1796325981996.jpg",
+                thumbnail: "https://i.ibb.co/zTNWH1Vt/1797727875943.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/332ZN4pCgZKt3",
+                videoUrl: "https://vidara.to/e/FPXNKHWWAofk5",
                 isBordered: false
             },
             {
                 id: 6,
-                title: "💫 Senyuman Manis Pengantar Pagi yang Bikin Semangat Seharian",
                 category: "oldest",
                 dateOrder: 5,
                 views: 14200,
-                thumbnail: "https://i.ibb.co.com/Q7hyYhgX/1796125312904.jpg",
+                thumbnail: "https://i.ibb.co/CsMM6W8c/1797727870504.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/VdxWMuY8TrI4T",
+                videoUrl: "https://vidara.to/e/hbOrYFAhguUmt",
                 isBordered: false
             },
             {
                 id: 7,
-                title: "📸 Vibes Aesthetic Sore Hari Bareng Selebgram Cantik",
                 category: "oldest",
                 dateOrder: 4,
                 views: 11900,
-                thumbnail: "https://i.ibb.co.com/6JDgXCkX/1796125243898.jpg",
+                thumbnail: "https://i.ibb.co/pj5fmd9W/1797727848385.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/HrBbQdbvMtB44",
+                videoUrl: "https://vidara.to/e/eptVkbdLO6ocI",
                 isBordered: false
             },
             {
                 id: 8,
-                title: "⚡ TRENDING! Obrolan Seru dan Tingkah Lucu yang Bikin Ngakak",
                 category: "trending",
                 dateOrder: 3,
                 views: 31200,
-                thumbnail: "https://i.ibb.co.com/ZkhtyBp/1796041271879.jpg",
+                thumbnail: "https://i.ibb.co/zH7ckvTb/1797727857511.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/l8scmwGnLuB6z",
+                videoUrl: "https://vidara.to/e/5Sv0qn6TUjEFw",
                 isBordered: false
             },
             {
                 id: 9,
-                title: "🌙 Pesona Anggun di Malam Hari, Dijamin Bikin Penasaran!",
                 category: "oldest",
                 dateOrder: 2,
                 views: 9800,
-                thumbnail: "https://i.ibb.co.com/jvX7cz08/1796041213225.jpg",
+                thumbnail: "https://i.ibb.co/WW7t2LJd/1797727831575.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/KtPxbE0hOmfzl",
+                videoUrl: "https://vidara.to/e/QO9MlEycJSb9e",
                 isBordered: false
             },
             {
                 id: 10,
-                title: "💎 FULL HD! Koleksi Klip Eksklusif Paling Dicari Pekan Ini",
                 category: "new",
                 dateOrder: 1,
                 views: 27400,
-                thumbnail: "https://i.ibb.co.com/8DfDKq3W/1796040648402.jpg",
+                thumbnail: "https://i.ibb.co/kgtBRdzm/1797727753170.jpg",
                 videoType: "embed",
-                videoUrl: "https://vidara.to/e/EaKANfgk1cocD",
+                videoUrl: "https://vidara.to/e/sji2Thb1olAaU",
                 isBordered: false
             }
         ];
@@ -396,7 +387,6 @@
         const videoModal = document.getElementById('videoModal');
         const modalVideoElement = document.getElementById('modalVideoElement');
         const modalIframeElement = document.getElementById('modalIframeElement');
-        const modalVideoTitle = document.getElementById('modalVideoTitle');
         const modalVideoBadge = document.getElementById('modalVideoBadge');
         const modalDirectLink = document.getElementById('modalDirectLink');
         const fullScreenAdOverlay = document.getElementById('fullScreenAdOverlay');
@@ -407,9 +397,15 @@
          * Merender daftar kartu video berdasarkan tab aktif & kata kunci pencarian
          */
         function renderVideos() {
-            let filtered = videosData.filter(video => 
-                video.title.toLowerCase().includes(searchQuery.toLowerCase())
-            );
+            let filtered = videosData.filter(video => {
+                if (!searchQuery) return true;
+                const q = searchQuery.toLowerCase();
+                return (
+                    String(video.id).includes(q) ||
+                    video.category.toLowerCase().includes(q) ||
+                    video.videoUrl.toLowerCase().includes(q)
+                );
+            });
 
             if (currentTab === 'new') {
                 filtered.sort((a, b) => b.dateOrder - a.dateOrder);
@@ -435,43 +431,37 @@
             filtered.forEach(video => {
                 const card = document.createElement('article');
                 const borderStyle = video.isBordered 
-                    ? 'border border-fantaRed/70 shadow-[0_0_12px_rgba(255,30,86,0.18)]' 
-                    : 'border border-white/10';
+                    ? 'border-2 border-fantaRed/75 shadow-[0_6px_18px_rgba(255,46,99,0.16)]' 
+                    : 'border border-slate-200/90';
 
-                card.className = `video-card bg-[#17171c] rounded-2xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.3)] flex flex-col justify-between cursor-pointer ${borderStyle}`;
+                card.className = `video-card bg-white rounded-2xl overflow-hidden shadow-[0_4px_14px_rgba(15,23,42,0.05)] flex flex-col justify-between cursor-pointer ${borderStyle}`;
                 card.onclick = () => openVideoModal(video);
 
                 card.innerHTML = `
                     <div>
-                        <div class="relative w-full aspect-[4/3] bg-[#222229] overflow-hidden group">
+                        <div class="relative w-full aspect-[4/3] bg-slate-100 overflow-hidden group">
                             <img 
                                 src="${video.thumbnail}" 
-                                alt="${video.title}" 
+                                alt="REAL ASUPAN Video ${video.id}" 
                                 loading="lazy"
-                                onerror="this.src='https://placehold.co/600x450/17171c/ff1e56?text=REAL+ASUPAN'"
+                                onerror="this.src='https://placehold.co/600x450/fff1f5/ff2e63?text=REAL+ASUPAN'"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             >
-                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors"></div>
+                            <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-slate-900/25 transition-colors"></div>
                             
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-fantaRed text-white flex items-center justify-center shadow-[0_0_15px_rgba(255,30,86,0.6)] group-hover:scale-110 transition-transform duration-200">
+                                <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-fantaRed to-fantaCoral text-white flex items-center justify-center shadow-[0_6px_18px_rgba(255,46,99,0.45)] group-hover:scale-110 transition-transform duration-200">
                                     <i class="fa-solid fa-play text-base sm:text-lg ml-0.5"></i>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="px-3 pt-3 pb-2">
-                            <h2 class="text-[13.5px] sm:text-[15px] font-bold text-titleFanta leading-[1.35] line-clamp-3">
-                                ${video.title}
-                            </h2>
-                        </div>
                     </div>
 
-                    <div class="px-3 pb-3 pt-1 flex items-center justify-between mt-auto">
-                        <span class="text-[11px] sm:text-xs font-medium text-gray-400">
+                    <div class="px-3 py-2.5 flex items-center justify-between mt-auto bg-white">
+                        <span class="text-[11px] sm:text-xs font-semibold text-slate-600">
                             REAL ASUPAN
                         </span>
-                        <span class="w-3.5 h-3.5 rounded-full bg-dotFanta inline-block shadow-[0_0_6px_rgba(255,30,86,0.7)]"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-dotFanta inline-block shadow-[0_0_8px_rgba(255,46,99,0.5)]"></span>
                     </div>
                 `;
 
@@ -486,9 +476,9 @@
             tabs.forEach(tab => {
                 const el = document.getElementById(`tab-${tab}`);
                 if (tab === category) {
-                    el.className = 'filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 bg-fantaRed text-white shadow-[0_0_12px_rgba(255,30,86,0.4)]';
+                    el.className = 'filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-fantaRed to-fantaCoral text-white shadow-[0_4px_12px_rgba(255,46,99,0.3)]';
                 } else {
-                    el.className = 'filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-gray-300 hover:text-fantaRed';
+                    el.className = 'filter-tab flex-1 py-2 px-4 rounded-full text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-fantaRed';
                 }
             });
 
@@ -527,7 +517,6 @@
                 window.open(SMARTLINK_URL, '_blank');
             }
 
-            modalVideoTitle.textContent = video.title;
             modalVideoBadge.textContent = currentTab;
             modalDirectLink.href = SMARTLINK_URL || video.videoUrl;
             floatingAdLink.href = SMARTLINK_URL;
